@@ -17,11 +17,11 @@
         <ci-environment.version>15.1.0</ci-environment.version>
         <cucumber-expressions.version>20.2.0</cucumber-expressions.version>
         <cucumber-json-formatter.version>0.5.0</cucumber-json-formatter.version>
-        <gherkin.version>43.1.0</gherkin.version>
-        <html-formatter.version>25.0.0</html-formatter.version>
+        <gherkin.version>43.1.1</gherkin.version>
+        <html-formatter.version>25.0.1</html-formatter.version>
         <junit-xml-formatter.version>0.17.0</junit-xml-formatter.version>
         <messages.version>35.0.0</messages.version>
-        <messages-ndjson.version>0.6.0</messages-ndjson.version>
+        <messages-ndjson.version>0.6.1</messages-ndjson.version>
         <pretty-formatter.version>4.3.0</pretty-formatter.version>
         <query.version>16.4.0</query.version>
         <tag-expressions.version>11.2.0</tag-expressions.version>
