@@ -170,6 +170,33 @@ class RuntimeTest {
     }
 
     @Test
+    void publishes_step_events_for_steps_skipped_after_a_failure() {
+        var feature = TestFeatureParser.parse("path/test.feature",
+            """
+                    Feature: feature name
+                      Scenario: scenario name
+                        Given a failing step
+                        Then a skipped step
+                    """);
+        var events = new ArrayList<String>();
+        ConcurrentEventListener listener = publisher -> {
+            publisher.registerHandlerFor(TestStepStarted.class, event -> events.add("started"));
+            publisher.registerHandlerFor(TestStepFinished.class,
+                event -> events.add("finished " + event.getResult().getStatus()));
+        };
+        Runtime runtime = Runtime.builder()
+                .withFeatureSupplier(new StubFeatureSupplier(feature))
+                .withBackendSupplier(new StubBackendSupplier(
+                    new StubStepDefinition("a failing step", new AssertionFailedError()),
+                    new StubStepDefinition("a skipped step")))
+                .withAdditionalPlugins(listener)
+                .build();
+        runtime.run();
+
+        assertThat(events, is(asList("started", "finished FAILED", "started", "finished SKIPPED")));
+    }
+
+    @Test
     void with_ambiguous_scenarios() {
         var feature = TestFeatureParser.parse("path/test.feature",
             """

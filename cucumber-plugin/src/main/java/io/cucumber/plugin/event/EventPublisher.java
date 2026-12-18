@@ -20,8 +20,8 @@ public interface EventPublisher {
      * loaded, contains the StepDefinition
      * <li>{@link TestCaseStarted} - sent before starting the execution of a
      * Test Case(/Pickle/Scenario), contains the Test Case
-     * <li>{@link TestStepStarted} - sent before starting the execution of a
-     * Test Step, contains the Test Step
+     * <li>{@link TestStepStarted} - sent for each Test Step, including
+     * skipped steps, and contains the Test Step.
      * <li>{@link EmbedEvent} - calling scenario.attach in a hook triggers this
      * event.
      * <li>{@link WriteEvent} - calling scenario.log in a hook triggers this

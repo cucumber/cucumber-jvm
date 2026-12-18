@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Fixed
+- [Plugin] Clarify that skipped steps also emit `TestStepStarted` ([#2855](https://github.com/cucumber/cucumber-jvm/issues/2855))
 - [DataTable] Remove `difflib` from OSGI imports
 
 ### Changed

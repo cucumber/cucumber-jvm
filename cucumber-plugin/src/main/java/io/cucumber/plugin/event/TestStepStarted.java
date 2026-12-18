@@ -6,14 +6,16 @@ import java.time.Instant;
 import java.util.Objects;
 
 /**
- * A test step started event is broadcast when ever a step starts.
+ * Cucumber sends this event for each test step, including steps skipped
+ * because an earlier step failed. A step can be a {@link PickleStepTestStep}
+ * or a {@link HookTestStep}.
  * <p>
- * A step can either be a {@link PickleStepTestStep} or a {@link HookTestStep}
- * depending on what step was executed.
+ * Each {@link TestStepStarted} event is followed by a {@link TestStepFinished}
+ * event for the same step. To determine whether the step was skipped, check
+ * whether {@code event.getResult().getStatus() == Status.SKIPPED} on the
+ * matching {@link TestStepFinished} event.
  * <p>
- * Each test step started event is followed by an matching
- * {@link TestStepFinished} event for the same step.The order in which these
- * events may be expected is:
+ * The events occur in the following order:
  *
  * <pre>
  *     [before hook,]* [[before step hook,]* test step, [after step hook,]*]+, [after hook,]*
