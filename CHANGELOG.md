@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DataTable] Remove `difflib` from OSGI imports
 
 ### Changed
-- [DataTable] Reject null keys in `asMap()` and `asMaps()` while preserving null values. `entries()` still accepts null keys ([#3252](https://github.com/cucumber/cucumber-jvm/issues/3252))
+- [DataTable] Reject null keys in `asMap()` and `asMaps()` while preserving null values. `entries()` still accepts null keys ([#3252](https://github.com/cucumber/cucumber-jvm/issues/3252), [#3272](https://github.com/cucumber/cucumber-jvm/pull/3272))
 - [Core] Update dependency io.cucumber:messages-ndjson.version to v0.6.1
 - [Core] Update dependency io.cucumber:html-formatter.version to v25.0.1
 - [Core] Update dependency io.cucumber:gherkin.version to v43.1.1
