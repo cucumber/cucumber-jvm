@@ -253,7 +253,7 @@ public final class DataTable {
      * @return a map
      * @see    TableConverter#toMap(DataTable, Type, Type)
      */
-    public Map<@Nullable String, @Nullable String> asMap() {
+    public Map<String, @Nullable String> asMap() {
         return asMap(String.class, String.class);
     }
 
@@ -272,7 +272,7 @@ public final class DataTable {
      * @return           a map
      * @see              TableConverter#toMap(DataTable, Type, Type)
      */
-    public <K, V> Map<@Nullable K, @Nullable V> asMap(Class<K> keyType, Class<V> valueType) {
+    public <K, V> Map<K, @Nullable V> asMap(Class<K> keyType, Class<V> valueType) {
         return tableConverter.toMap(this, keyType, valueType);
     }
 
@@ -291,7 +291,7 @@ public final class DataTable {
      * @return           a map
      * @see              TableConverter#toMap(DataTable, Type, Type)
      */
-    public <K, V> Map<@Nullable K, @Nullable V> asMap(Type keyType, Type valueType) {
+    public <K, V> Map<K, @Nullable V> asMap(Type keyType, Type valueType) {
         return tableConverter.toMap(this, keyType, valueType);
     }
 
@@ -334,7 +334,7 @@ public final class DataTable {
      * @return a list of maps
      * @see    TableConverter#toMaps(DataTable, Type, Type)
      */
-    public List<Map<@Nullable String, @Nullable String>> asMaps() {
+    public List<Map<String, @Nullable String>> asMaps() {
         return asMaps(String.class, String.class);
     }
 
@@ -350,7 +350,7 @@ public final class DataTable {
      * @return           a list of maps
      * @see              TableConverter#toMaps(DataTable, Type, Type)
      */
-    public <K, V> List<Map<@Nullable K, @Nullable V>> asMaps(Type keyType, Type valueType) {
+    public <K, V> List<Map<K, @Nullable V>> asMaps(Type keyType, Type valueType) {
         return tableConverter.toMaps(this, keyType, valueType);
     }
 
@@ -366,7 +366,7 @@ public final class DataTable {
      * @return           a list of maps
      * @see              TableConverter#toMaps(DataTable, Type, Type)
      */
-    public <K, V> List<Map<@Nullable K, @Nullable V>> asMaps(Class<K> keyType, Class<V> valueType) {
+    public <K, V> List<Map<K, @Nullable V>> asMaps(Class<K> keyType, Class<V> valueType) {
         return tableConverter.toMaps(this, keyType, valueType);
     }
 
@@ -860,7 +860,7 @@ public final class DataTable {
          *                   <code>valueType</code>
          */
 
-        <K, V> Map<@Nullable K, @Nullable V> toMap(DataTable dataTable, Type keyType, Type valueType);
+        <K, V> Map<K, @Nullable V> toMap(DataTable dataTable, Type keyType, Type valueType);
 
         /**
          * Converts a {@link DataTable} to a list of maps.
@@ -893,7 +893,7 @@ public final class DataTable {
          * @return           a list of maps of <code>keyType</code>
          *                   <code>valueType</code>
          */
-        <K, V> List<Map<@Nullable K, @Nullable V>> toMaps(DataTable dataTable, Type keyType, Type valueType);
+        <K, V> List<Map<K, @Nullable V>> toMaps(DataTable dataTable, Type keyType, Type valueType);
 
     }
 
@@ -930,14 +930,14 @@ public final class DataTable {
         }
 
         @Override
-        public <K, V> Map<@Nullable K, @Nullable V> toMap(DataTable dataTable, Type keyType, Type valueType) {
+        public <K, V> Map<K, @Nullable V> toMap(DataTable dataTable, Type keyType, Type valueType) {
             throw new CucumberDataTableException(
                 "Can't convert DataTable to Map<%s,%s>. DataTable was created without a converter"
                         .formatted(keyType, valueType));
         }
 
         @Override
-        public <K, V> List<Map<@Nullable K, @Nullable V>> toMaps(DataTable dataTable, Type keyType, Type valueType) {
+        public <K, V> List<Map<K, @Nullable V>> toMaps(DataTable dataTable, Type keyType, Type valueType) {
             throw new CucumberDataTableException(
                 "Can't convert DataTable to List<Map<%s,%s>>. DataTable was created without a converter"
                         .formatted(keyType, valueType));

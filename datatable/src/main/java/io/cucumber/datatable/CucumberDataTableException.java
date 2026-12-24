@@ -27,6 +27,10 @@ public class CucumberDataTableException extends RuntimeException {
             "Can't convert DataTable to Map<%s, %s>.\n%s".formatted(typeName(keyType), typeName(valueType), message));
     }
 
+    static CucumberDataTableException nullKeyException(Type keyType, Type valueType) {
+        return cantConvertToMap(keyType, valueType, "Encountered a null key");
+    }
+
     static <K, V> CucumberDataTableException duplicateKeyException(
             Type keyType, Type valueType, @Nullable K key, @Nullable V value, @Nullable V replaced
     ) {

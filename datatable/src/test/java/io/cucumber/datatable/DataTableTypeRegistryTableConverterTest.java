@@ -1600,9 +1600,9 @@ class DataTableTypeRegistryTableConverterTest {
     }
 
     @Test
-    void to_maps_cant_convert_table_with_duplicate_null_keys() {
+    void to_maps_cant_convert_table_with_null_key() {
         DataTable table = parse("",
-            "|   |   |",
+            "| 3 |   |",
             "| 1 | 2 |");
 
         CucumberDataTableException exception = assertThrows(
@@ -1610,7 +1610,7 @@ class DataTableTypeRegistryTableConverterTest {
             () -> converter.toMaps(table, Integer.class, Integer.class));
         assertThat(exception.getMessage(), is("""
                 Can't convert DataTable to Map<%s, %s>.
-                Encountered duplicate key null with values 1 and 2"""
+                Encountered a null key"""
                 .formatted(typeName(Integer.class), typeName(Integer.class))));
     }
 

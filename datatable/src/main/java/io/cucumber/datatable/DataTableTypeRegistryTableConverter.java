@@ -22,6 +22,7 @@ import static io.cucumber.datatable.CucumberDataTableException.cantConvertTo;
 import static io.cucumber.datatable.CucumberDataTableException.duplicateKeyException;
 import static io.cucumber.datatable.CucumberDataTableException.keyValueMismatchException;
 import static io.cucumber.datatable.CucumberDataTableException.keysImplyTableEntryTransformer;
+import static io.cucumber.datatable.CucumberDataTableException.nullKeyException;
 import static io.cucumber.datatable.TypeFactory.aListOf;
 import static io.cucumber.datatable.TypeFactory.constructType;
 import static io.cucumber.datatable.UndefinedDataTableTypeException.listNoConverterDefined;
@@ -233,7 +234,7 @@ public final class DataTableTypeRegistryTableConverter implements TableConverter
     }
 
     @Override
-    public <K, V> Map<@Nullable K, @Nullable V> toMap(DataTable dataTable, Type keyType, Type valueType) {
+    public <K, V> Map<K, @Nullable V> toMap(DataTable dataTable, Type keyType, Type valueType) {
         requireNonNull(dataTable, "dataTable may not be null");
         requireNonNull(keyType, "keyType may not be null");
         requireNonNull(valueType, "valueType may not be null");
@@ -262,7 +263,7 @@ public final class DataTableTypeRegistryTableConverter implements TableConverter
         return createMap(keyType, keys, valueType, values);
     }
 
-    private static <K, V> Map<@Nullable K, @Nullable V> createMap(
+    private static <K, V> Map<K, @Nullable V> createMap(
             Type keyType, List<@Nullable K> keys, Type valueType, List<@Nullable V> values
     ) {
         Iterator<K> keyIterator = keys.iterator();
@@ -270,6 +271,9 @@ public final class DataTableTypeRegistryTableConverter implements TableConverter
         Map<K, V> result = new LinkedHashMap<>();
         while (keyIterator.hasNext() && valueIterator.hasNext()) {
             K key = keyIterator.next();
+            if (key == null) {
+                throw nullKeyException(keyType, valueType);
+            }
             V value = valueIterator.next();
             if (result.containsKey(key)) {
                 V wouldBeReplaced = result.get(key);
@@ -446,7 +450,7 @@ public final class DataTableTypeRegistryTableConverter implements TableConverter
 
         DataTable header = dataTable.rows(0, 1);
 
-        List<Map<@Nullable K, @Nullable V>> result = new ArrayList<>();
+        List<Map<K, @Nullable V>> result = new ArrayList<>();
 
         var transformedKeys = (List<List<@Nullable K>>) keyConverter.transform(header.cells());
         List<@Nullable K> keys = unpack(requireNonNull(transformedKeys));

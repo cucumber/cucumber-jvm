@@ -481,29 +481,29 @@ class DataTableTest {
     }
 
     @Test
-    void asMaps_cant_convert_table_with_duplicate_null_keys() {
-        List<List<String>> raw = asList(
-            asList(null, null),
-            asList("1", "2"));
-        DataTable table = DataTable.create(raw, tableConverter);
+    void asMap_rejects_null_key() {
+        DataTable table = DataTable.create(asList(
+            asList("one", "1"),
+            asList(null, "2")), tableConverter);
 
-        CucumberDataTableException exception = assertThrows(
-            CucumberDataTableException.class,
-            table::asMaps);
-        assertThat(exception.getMessage(), is("""
-                Can't convert DataTable to Map<%s, %s>.
-                Encountered duplicate key null with values 1 and 2"""
-                .formatted(typeName(String.class), typeName(String.class))));
+        assertThrows(CucumberDataTableException.class, table::asMap);
     }
 
     @Test
-    void asMaps_with_nulls_returns_maps_of_raw() {
+    void asMaps_rejects_null_key() {
+        DataTable table = DataTable.create(asList(
+            asList("one", null),
+            asList("1", "2")), tableConverter);
+
+        assertThrows(CucumberDataTableException.class, table::asMaps);
+    }
+
+    @Test
+    void entries_preserves_null_keys_and_values() {
         List<List<String>> raw = asList(singletonList(null), singletonList(null));
         DataTable table = DataTable.create(raw, tableConverter);
-        var expected = NullMap.of(
-            null, null);
 
-        assertEquals(singletonList(expected), table.asMaps());
+        assertEquals(singletonList(NullMap.of(null, null)), table.entries());
     }
 
     @Test
