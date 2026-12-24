@@ -250,8 +250,10 @@ public final class DataTable {
      * remaining cells are used to create the value. If the table only has a
      * single column that value is null.
      *
-     * @return a map
-     * @see    TableConverter#toMap(DataTable, Type, Type)
+     * @return                            a map
+     * @throws CucumberDataTableException if a converted key is {@code null}
+     * @see                               TableConverter#toMap(DataTable, Type,
+     *                                    Type)
      */
     public Map<String, @Nullable String> asMap() {
         return asMap(String.class, String.class);
@@ -265,12 +267,14 @@ public final class DataTable {
      * remaining cells are used to create the value. If the table only has a
      * single column that value is null.
      *
-     * @param  <K>       key type
-     * @param  <V>       value type
-     * @param  keyType   key type
-     * @param  valueType value type
-     * @return           a map
-     * @see              TableConverter#toMap(DataTable, Type, Type)
+     * @param  <K>                        key type
+     * @param  <V>                        value type
+     * @param  keyType                    key type
+     * @param  valueType                  value type
+     * @return                            a map
+     * @throws CucumberDataTableException if a converted key is {@code null}
+     * @see                               TableConverter#toMap(DataTable, Type,
+     *                                    Type)
      */
     public <K, V> Map<K, @Nullable V> asMap(Class<K> keyType, Class<V> valueType) {
         return tableConverter.toMap(this, keyType, valueType);
@@ -284,12 +288,14 @@ public final class DataTable {
      * remaining cells are used to create the value. If the table only has a
      * single column that value is null.
      *
-     * @param  <K>       key type
-     * @param  <V>       value type
-     * @param  keyType   key type
-     * @param  valueType value type
-     * @return           a map
-     * @see              TableConverter#toMap(DataTable, Type, Type)
+     * @param  <K>                        key type
+     * @param  <V>                        value type
+     * @param  keyType                    key type
+     * @param  valueType                  value type
+     * @return                            a map
+     * @throws CucumberDataTableException if a converted key is {@code null}
+     * @see                               TableConverter#toMap(DataTable, Type,
+     *                                    Type)
      */
     public <K, V> Map<K, @Nullable V> asMap(Type keyType, Type valueType) {
         return tableConverter.toMap(this, keyType, valueType);
@@ -297,7 +303,8 @@ public final class DataTable {
 
     /**
      * Returns a view of the entries in a table. An entry is a map of the header
-     * values to the corresponding values in a row in the body of the table.
+     * values to the corresponding values in a row in the body of the table. A
+     * {@code null} header is preserved as a {@code null} key.
      *
      * @return a view of the entries in a table.
      */
@@ -331,8 +338,10 @@ public final class DataTable {
      * of the table a map is created containing a mapping of column headers to
      * the column cell of that row.
      *
-     * @return a list of maps
-     * @see    TableConverter#toMaps(DataTable, Type, Type)
+     * @return                            a list of maps
+     * @throws CucumberDataTableException if a converted key is {@code null}
+     * @see                               TableConverter#toMaps(DataTable, Type,
+     *                                    Type)
      */
     public List<Map<String, @Nullable String>> asMaps() {
         return asMaps(String.class, String.class);
@@ -343,12 +352,14 @@ public final class DataTable {
      * {@code valueType}. For each row in the body of the table a map is created
      * containing a mapping of column headers to the column cell of that row.
      *
-     * @param  <K>       key type
-     * @param  <V>       value type
-     * @param  keyType   key type
-     * @param  valueType value type
-     * @return           a list of maps
-     * @see              TableConverter#toMaps(DataTable, Type, Type)
+     * @param  <K>                        key type
+     * @param  <V>                        value type
+     * @param  keyType                    key type
+     * @param  valueType                  value type
+     * @return                            a list of maps
+     * @throws CucumberDataTableException if a converted key is {@code null}
+     * @see                               TableConverter#toMaps(DataTable, Type,
+     *                                    Type)
      */
     public <K, V> List<Map<K, @Nullable V>> asMaps(Type keyType, Type valueType) {
         return tableConverter.toMaps(this, keyType, valueType);
@@ -359,12 +370,14 @@ public final class DataTable {
      * {@code valueType}. For each row in the body of the table a map is created
      * containing a mapping of column headers to the column cell of that row.
      *
-     * @param  <K>       key type
-     * @param  <V>       value type
-     * @param  keyType   key type
-     * @param  valueType value type
-     * @return           a list of maps
-     * @see              TableConverter#toMaps(DataTable, Type, Type)
+     * @param  <K>                        key type
+     * @param  <V>                        value type
+     * @param  keyType                    key type
+     * @param  valueType                  value type
+     * @return                            a list of maps
+     * @throws CucumberDataTableException if a converted key is {@code null}
+     * @see                               TableConverter#toMaps(DataTable, Type,
+     *                                    Type)
      */
     public <K, V> List<Map<K, @Nullable V>> asMaps(Class<K> keyType, Class<V> valueType) {
         return tableConverter.toMaps(this, keyType, valueType);
