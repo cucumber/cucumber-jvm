@@ -37,7 +37,11 @@ public final class BackendServiceLoader implements BackendSupplier {
         Collection<? extends Backend> backends = loadBackends(serviceLoader);
         if (backends.isEmpty()) {
             throw new CucumberException(
-                "No backends were found. Please make sure you have a backend module on your CLASSPATH.");
+                "No backends were found. Add a backend for your step definitions to the runtime classpath. "
+                    + "For Java step definitions, add io.cucumber:cucumber-java.\n\n"
+                    + "cucumber-core runs Cucumber. A backend lets you declare step definitions. "
+                    + "You can optionally add a dependency injection container or a test framework integration "
+                    + "such as JUnit or TestNG.");
         }
         return backends;
     }

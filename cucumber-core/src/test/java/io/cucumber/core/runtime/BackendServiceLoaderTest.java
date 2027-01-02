@@ -4,7 +4,6 @@ import io.cucumber.core.exception.CucumberException;
 import io.cucumber.core.options.RuntimeOptions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.function.Executable;
 
 import java.util.function.Supplier;
 
@@ -15,7 +14,6 @@ import static org.hamcrest.core.Is.is;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-@Disabled // TODO: Rewrite SPI related tests
 class BackendServiceLoaderTest {
 
     final RuntimeOptions runtimeOptions = RuntimeOptions.defaultOptions();
@@ -24,6 +22,7 @@ class BackendServiceLoaderTest {
         runtimeOptions);
     final ObjectFactorySupplier objectFactory = new SingletonObjectFactorySupplier(objectFactoryServiceLoader);
 
+    @Disabled // TODO: Rewrite SPI related tests
     @Test
     void should_create_a_backend() {
         BackendSupplier backendSupplier = new BackendServiceLoader(classLoaderSupplier, objectFactory);
@@ -34,10 +33,13 @@ class BackendServiceLoaderTest {
     void should_throw_an_exception_when_no_backend_could_be_found() {
         BackendServiceLoader backendSupplier = new BackendServiceLoader(classLoaderSupplier, objectFactory);
 
-        Executable testMethod = () -> backendSupplier.get(emptyList()).iterator().next();
-        CucumberException actualThrown = assertThrows(CucumberException.class, testMethod);
+        CucumberException actualThrown = assertThrows(CucumberException.class, () -> backendSupplier.get(emptyList()));
         assertThat("Unexpected exception message", actualThrown.getMessage(), is(equalTo(
-            "No backends were found. Please make sure you have a backend module on your CLASSPATH.")));
+            "No backends were found. Add a backend for your step definitions to the runtime classpath. "
+                + "For Java step definitions, add io.cucumber:cucumber-java.\n\n"
+                + "cucumber-core runs Cucumber. A backend lets you declare step definitions. "
+                + "You can optionally add a dependency injection container or a test framework integration "
+                + "such as JUnit or TestNG.")));
     }
 
 }

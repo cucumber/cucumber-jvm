@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DataTable] Remove `difflib` from OSGI imports
 
 ### Changed
+- [Core] Explain how to add a step-definition backend when none is found ([#2697](https://github.com/cucumber/cucumber-jvm/issues/2697))
 - [Core] Update dependency io.cucumber:messages-ndjson.version to v0.6.1
 - [Core] Update dependency io.cucumber:html-formatter.version to v25.0.1
 - [Core] Update dependency io.cucumber:gherkin.version to v43.1.1
